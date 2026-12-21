@@ -1,0 +1,80 @@
+@import "./theme.css";
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b121b;--panel:#111d2a;--ink:#f0f5fa;--sub:#a3b7cd;--edge:#2b3c4d;--good:#79dfbe;--warn:#fdc37f;--bad:#ff998e;--mono:Consolas,"SFMono-Regular",monospace}
+body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.53 "Segoe UI","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+main{max-width:1280px;margin:auto;padding:0 3.2% 32px}
+.mast,.lead,nav,.bar,.between,.brand,.fields{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mast{padding:16px 0;border-bottom:1px solid var(--edge)}.spacer{flex:1}
+.brand{font-size:23px;font-weight:680;letter-spacing:-.65px;gap:10px}.brand svg,a,small{color:var(--accent)}
+.edition,.model,small,code{font:13px/1.5 var(--mono)}
+.edition,.model,.sample,footer,p,label,details,th{color:var(--sub)}
+button,select,input,textarea,.file{color:var(--ink);font:inherit;background:var(--panel);border:1px solid #384c62;border-radius:6px;min-width:0;max-width:100%;padding:8px 13px}
+button,.file,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}
+button:disabled{cursor:default;opacity:.46}
+button:not(:disabled):hover,select:hover,.file:hover,button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.primary{color:#09151e;background:var(--accent);border-color:var(--accent);font-weight:650}
+.primary:not(:disabled):hover{color:#09151e;filter:brightness(1.12)}
+:focus-visible,.file:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.file{display:inline-block;position:relative;overflow:hidden}
+input[type=file]{width:1px;height:1px;position:absolute;left:0;top:0;opacity:0;padding:0}
+input[type=checkbox],input[type=range]{accent-color:var(--accent)}
+input[type=number]{width:95px}input[type=range]{padding:0}
+small{display:block;font-size:12px;font-weight:650;letter-spacing:1.5px}
+code,.tabular,.number,td{font-variant-numeric:tabular-nums}
+.lead,.between{justify-content:space-between}.lead{padding:29px 0 18px;align-items:end}
+h1,h2,h3,p,figure{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,3.6vw,43px);line-height:1.17;letter-spacing:-1.2px;margin-top:7px}
+h2{font-size:21px;letter-spacing:-.3px;margin:20px 0 10px}h3{font-size:17px;margin:8px 0}
+p{margin:8px 0 14px;text-wrap:pretty}a{text-underline-offset:3px}
+.sample{font-size:13px}.sample select{display:block;margin-top:5px;font-size:15px;width:243px}
+nav{border-bottom:1px solid var(--edge);margin-bottom:20px;gap:8px}
+nav button{padding:12px 15px;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--sub);font-weight:600;background:none}
+nav button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+nav .file{padding:5px 12px;font-size:14px;background:transparent}
+.workspace{min-width:0}.bar{margin:16px 0;gap:10px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.plot,.callout,.scroll{border:1px solid var(--edge);border-radius:9px;background:var(--panel);min-width:0}
+.plot,.callout{padding:20px}.plot h2:first-child,.plot h3:first-child,.callout p:first-child{margin-top:0}
+.callout{background:color-mix(in srgb,var(--accent) 6%,var(--bg));border-color:color-mix(in srgb,var(--accent) 40%,var(--bg));margin:16px 0}
+.plot p:last-child,.callout p:last-child{margin-bottom:0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+td,th{vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere;min-width:92px;max-width:340px}
+th{font-size:13px;font-weight:600}tr:last-child td{border:0}tr:hover td{background:#192a3a}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--edge);margin:16px 0;padding:15px 0;gap:15px}
+.metrics>div{padding:0 12px;border-left:1px solid var(--edge);color:var(--sub);font-size:14px;overflow-wrap:anywhere}
+.metrics>div:first-child{padding-left:0;border:0}.metrics b,.number{display:block;font:600 27px/1.27 var(--mono);color:var(--ink)}
+.metrics>div:first-child b,.accent{color:var(--accent)}
+.good{color:var(--good)}.bad,[role=alert]{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--sub)}
+textarea,pre{display:block;width:100%;overflow:auto;font:14px/1.5 var(--mono);white-space:pre;margin:9px 0;max-height:420px}
+pre{padding:12px;background:#0b1119;border:1px solid var(--edge)}textarea{resize:vertical}
+details{margin:14px 0;overflow-wrap:anywhere}details[open]{border-left:2px solid var(--edge);padding-left:15px}
+summary{color:var(--ink);font-weight:600;padding:6px 0}
+.fields{gap:6px}.fields code{padding:3px 8px;background:var(--panel);border-radius:4px}
+.export{border-top:1px solid var(--edge);padding-top:18px;margin-top:25px}
+footer{border-top:1px solid var(--edge);margin-top:28px;padding:16px 0;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ .workspace{animation:reveal .23s ease-out}
+ @keyframes reveal{from{opacity:.55;transform:translateY(4px)}}
+ button,.file{transition:background .14s,border-color .14s,color .14s}
+}
+@media(min-width:1360px){main{padding-inline:45px}}
+@media(max-width:780px){
+ main{padding-inline:14px}.mast{gap:10px}.edition{display:none}.lead{padding:21px 0 13px}
+ .sample{width:100%}.sample select{width:100%}.split{grid-template-columns:1fr}
+ button,select,input,.file{font-size:14px;padding:8px 10px}
+ .plot,.callout{padding:15px}.metrics{gap:11px}.metrics b{font-size:23px}
+ nav{gap:5px}nav button{padding:11px 8px}.brand{font-size:20px;gap:6px}
+}
+@media(max-width:570px){
+ main{padding-inline:11px}.mast{gap:6px;padding:12px 0}.mast button,.mast select{font-size:12px;padding:7px 5px}
+ .mast svg{width:22px}.model{order:5;width:100%;font-size:11px}
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ nav button{font-size:12px;padding:10px 0;line-height:1.25;align-self:stretch}
+ nav .file{grid-column:1/-1;justify-self:start;font-size:12px;margin-bottom:6px}
+ nav .spacer{display:none}
+ .metrics{grid-template-columns:1fr 1fr}.metrics>div:nth-child(odd){padding-left:0;border:0}
+ td,th{font-size:13px;padding:10px 9px;min-width:90px}
+ section,.bar>*,.between>*{max-width:100%;min-width:0}
+ .bar{gap:7px}h2{font-size:19px}p{font-size:14px}.plot,.callout{padding:12px}
+ .plot .bar{gap:5px}label{max-width:100%}
+}

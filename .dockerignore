@@ -1,0 +1,25 @@
+# Deny by default. Only these runtime files belong in the build context.
+**
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.md
+!adapters.py
+!app.py
+!brief.py
+!engine.py
+!examples/01 Retire endpoint logs.json
+!examples/02 Short retention.json
+!examples/03 Sampling tradeoff.json
+!examples/04 Missing field.json
+!extensions.py
+!formats.py
+!report.css
+!reporting.py
+!requirements-pdf.txt
+!requirements.txt
+!scope.py
+!stage_exchange.py
+!static/app.css
+!static/app.js
+!static/index.html
+!yaml_reader.py

@@ -1,0 +1,325 @@
+{
+  "case_id": "COVER-025",
+  "profile": "splunk",
+  "as_of": "2026-12-02T00:00:00Z",
+  "assets": [
+    {
+      "id": "Payments",
+      "critical": true
+    },
+    {
+      "id": "Sales",
+      "critical": false
+    },
+    {
+      "id": "Lab",
+      "critical": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "Endpoint",
+      "daily_mb": 24000,
+      "ingest_cents": 920,
+      "storage_cents": 12,
+      "fixed_cents": 2000,
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "fields": [
+        "Image",
+        "CommandLine",
+        "User",
+        "DestinationIp",
+        "DeviceId"
+      ],
+      "sample": 100,
+      "days": 90,
+      "time": "2026-12-01T10:00:00Z",
+      "product": "windows",
+      "category": "process_creation",
+      "table": "DeviceProcessEvents"
+    },
+    {
+      "id": "Firewall",
+      "daily_mb": 14000,
+      "ingest_cents": 450,
+      "storage_cents": 12,
+      "fixed_cents": 2000,
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "fields": [
+        "SourceIp",
+        "DestinationIp",
+        "DeviceId",
+        "Port"
+      ],
+      "sample": 100,
+      "days": 90,
+      "time": "2026-12-01T10:00:00Z",
+      "table": "CommonSecurityLog"
+    },
+    {
+      "id": "Identity",
+      "daily_mb": 3000,
+      "ingest_cents": 900,
+      "storage_cents": 12,
+      "fixed_cents": 2000,
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "fields": [
+        "UserPrincipalName",
+        "IPAddress",
+        "ResultType",
+        "DeviceId"
+      ],
+      "sample": 100,
+      "days": 90,
+      "time": "2026-12-01T10:00:00Z",
+      "table": "SigninLogs"
+    },
+    {
+      "id": "BackupEDR",
+      "daily_mb": 7000,
+      "ingest_cents": 600,
+      "storage_cents": 12,
+      "fixed_cents": 2000,
+      "assets": [
+        "Payments",
+        "Sales"
+      ],
+      "fields": [
+        "Process",
+        "Arguments",
+        "DeviceId",
+        "Account"
+      ],
+      "sample": 0,
+      "days": 30,
+      "time": "2026-12-01T10:00:00Z",
+      "table": "EndpointSummary"
+    }
+  ],
+  "rules": [
+    {
+      "id": "DET-01",
+      "title": "Interpreter execution",
+      "techniques": [
+        "T1059"
+      ],
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "paths": [
+        [
+          {
+            "source": "Endpoint",
+            "fields": [
+              "Image",
+              "CommandLine"
+            ],
+            "days": 7,
+            "sample": 100
+          }
+        ],
+        [
+          {
+            "source": "BackupEDR",
+            "fields": [
+              "Process",
+              "Arguments"
+            ],
+            "days": 7,
+            "sample": 100
+          }
+        ]
+      ]
+    },
+    {
+      "id": "DET-02",
+      "title": "Outbound activity",
+      "techniques": [
+        "T1071.001"
+      ],
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "paths": [
+        [
+          {
+            "source": "Endpoint",
+            "fields": [
+              "DestinationIp"
+            ],
+            "days": 1,
+            "sample": 80
+          }
+        ]
+      ]
+    },
+    {
+      "id": "DET-03",
+      "title": "Network activity",
+      "techniques": [
+        "T1071.001"
+      ],
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "paths": [
+        [
+          {
+            "source": "Firewall",
+            "fields": [
+              "DestinationIp",
+              "Port"
+            ],
+            "days": 7,
+            "sample": 60
+          }
+        ]
+      ]
+    },
+    {
+      "id": "DET-04",
+      "title": "Account anomalies",
+      "techniques": [
+        "T1078"
+      ],
+      "assets": [
+        "Payments",
+        "Sales",
+        "Lab"
+      ],
+      "paths": [
+        [
+          {
+            "source": "Identity",
+            "fields": [
+              "UserPrincipalName",
+              "ResultType"
+            ],
+            "days": 30,
+            "sample": 100
+          }
+        ]
+      ]
+    },
+    {
+      "id": "DET-05",
+      "title": "Remote access correlation",
+      "techniques": [
+        "T1021"
+      ],
+      "assets": [
+        "Payments",
+        "Sales"
+      ],
+      "paths": [
+        [
+          {
+            "source": "Endpoint",
+            "fields": [
+              "DeviceId"
+            ],
+            "days": 14,
+            "sample": 100
+          },
+          {
+            "source": "Identity",
+            "fields": [
+              "DeviceId"
+            ],
+            "days": 14,
+            "sample": 100
+          }
+        ],
+        [
+          {
+            "source": "BackupEDR",
+            "fields": [
+              "DeviceId"
+            ],
+            "days": 14,
+            "sample": 100
+          },
+          {
+            "source": "Identity",
+            "fields": [
+              "DeviceId"
+            ],
+            "days": 14,
+            "sample": 100
+          }
+        ]
+      ]
+    }
+  ],
+  "scenario": {
+    "Identity": {
+      "sample": 100,
+      "days": 7
+    }
+  },
+  "menu": {
+    "Endpoint": [
+      {
+        "sample": 100,
+        "days": 14
+      },
+      {
+        "sample": 80,
+        "days": 30
+      },
+      {
+        "sample": 0,
+        "days": 30
+      }
+    ],
+    "Firewall": [
+      {
+        "sample": 60,
+        "days": 7
+      },
+      {
+        "sample": 0,
+        "days": 30
+      }
+    ],
+    "Identity": [
+      {
+        "sample": 100,
+        "days": 30
+      },
+      {
+        "sample": 100,
+        "days": 7
+      }
+    ],
+    "BackupEDR": [
+      {
+        "sample": 100,
+        "days": 14
+      },
+      {
+        "sample": 0,
+        "days": 30
+      }
+    ]
+  },
+  "preserve_percent": 100
+}

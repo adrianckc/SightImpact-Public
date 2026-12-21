@@ -1,0 +1,13 @@
+{
+  "name": "lab-identity",
+  "kind": "Scheduled",
+  "properties": {
+    "displayName": "Reviewed sign-in result",
+    "enabled": true,
+    "queryPeriod": "P14D",
+    "techniques": [
+      "T1078.004"
+    ],
+    "query": "SigninLogs | where ResultType == \"0\" | project UserPrincipalName, IPAddress"
+  }
+}

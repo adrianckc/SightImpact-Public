@@ -1,0 +1,12 @@
+title: Unusual process location
+id: 4e41c572-9306-4f67-8303-16d4d8f01bd2
+logsource:
+  product: windows
+  category: process_creation
+tags:
+  - attack.t1036
+detection:
+  selection:
+    Image|contains: 'UnusualFolder'
+    User: 'lab-operator'
+  condition: selection

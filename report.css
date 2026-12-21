@@ -1,0 +1,19 @@
+@page{size:A4;margin:15mm 16mm 17mm}
+*{box-sizing:border-box}body{margin:0;background:#e7edf1;color:#193144;font:16px/1.53 "Segoe UI",Arial,"Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+article{margin:20px auto;background:white;max-width:210mm;padding:15mm 16mm}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid #163752}
+header b{font-size:22px;letter-spacing:-.5px}header span,footer{font-size:13px;color:#475c70}
+.label{color:#006963;font-weight:700;font-size:13px;letter-spacing:1.5px;margin:22px 0 5px}
+h1{font-size:32px;line-height:1.16;letter-spacing:-.7px;margin:0 0 17px;text-wrap:balance}h2{margin:20px 0 9px;font-size:19px;color:#114661;break-after:avoid}
+.lead{font-size:18px;text-wrap:pretty;margin:0 0 24px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#12344a;color:#fff;border-radius:6px;padding:18px 0;margin:20px 0 27px}
+.metrics div{padding:0 14px;font-size:14px;overflow-wrap:anywhere;border-left:1px solid #446172}
+.metrics div:first-child{border-left:0}
+.metrics b{display:block;font:700 24px/1.35 Consolas,monospace;color:#95f3df}
+ol{list-style:none;padding:0;counter-reset:step}li{counter-increment:step;position:relative;padding:12px 0 12px 38px;border-top:1px solid #c8d6dd;break-inside:avoid}
+li:before{content:counter(step,decimal-leading-zero);color:#00746c;position:absolute;left:0;font-weight:bold}
+small{display:inline-block;margin-left:6px;color:#03554f;background:#d9f3ea;padding:2px 7px}aside{padding:14px 16px;color:#125452;background:#e2f4ef;font-size:15px;border-left:3px solid #078577;break-inside:avoid}
+footer{margin-top:21px;border-top:1px solid #cfdae0;padding-top:10px;break-inside:avoid}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{padding:7px 8px;overflow-wrap:anywhere;border-bottom:1px solid #d1dde3}
+th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f1f6f8}
+@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{padding:0;margin:0;break-after:page}article:last-child{break-after:auto}}
+@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}.metrics{grid-template-columns:1fr 1fr;gap:14px 0}header{flex-wrap:wrap}th,td{padding:5px 4px;font-size:12px}}
