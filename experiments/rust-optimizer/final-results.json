@@ -1,0 +1,251 @@
+{
+  "source_commit": "31e5133e6cc409e3577c23a357f2678a09e32480",
+  "files_hash_verified_before": 39,
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "pydantic": "2.12.5",
+  "fastapi": "0.128.8",
+  "upstream_tests": {
+    "original_python": 32,
+    "indexed_python": 32,
+    "rust_cdylib": 32
+  },
+  "upstream_scope": "In-process engine patched; original CLI subprocess unchanged",
+  "independent_oracle_and_full_report_cases": 117,
+  "example_floor_variants": 16,
+  "seeded_random_payloads": 100,
+  "explicit_order_tie_case": 1,
+  "kernel_checks": {
+    "valid_or_impossible_kernel_cases": 255,
+    "invalid_problem_cases": 7,
+    "malformed_packet_cases": 3,
+    "wrong_output_length_cases": 1
+  },
+  "workloads": [
+    {
+      "case": "small",
+      "combinations": 72,
+      "capability_checks_cap": 792,
+      "existing_capabilities": 11,
+      "path_mask_bits": 19,
+      "distinct_blocked_union_masks": 24,
+      "distinct_option_masks_per_menu": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "feasible": 34,
+      "median_full_analyze_ms": {
+        "original_python": 0.325,
+        "indexed_python": 0.238,
+        "rust_cdylib": 0.221
+      },
+      "samples_ms": {
+        "original_python": [
+          0.338,
+          0.325,
+          0.319,
+          0.326,
+          0.317,
+          0.32,
+          0.325,
+          0.322,
+          0.325
+        ],
+        "indexed_python": [
+          0.254,
+          0.24,
+          0.237,
+          0.234,
+          0.24,
+          0.233,
+          0.238,
+          0.242,
+          0.238
+        ],
+        "rust_cdylib": [
+          0.241,
+          0.238,
+          0.228,
+          0.221,
+          0.218,
+          0.219,
+          0.222,
+          0.218,
+          0.218
+        ]
+      }
+    },
+    {
+      "case": "dense-cache-friendly-near-cap",
+      "combinations": 20000,
+      "capability_checks_cap": 2400000,
+      "existing_capabilities": 120,
+      "path_mask_bits": 384,
+      "distinct_blocked_union_masks": 1,
+      "distinct_option_masks_per_menu": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "feasible": 20000,
+      "median_full_analyze_ms": {
+        "original_python": 188.407,
+        "indexed_python": 7.859,
+        "rust_cdylib": 5.632
+      },
+      "samples_ms": {
+        "original_python": [
+          190.363,
+          188.232,
+          188.639,
+          187.645,
+          187.828,
+          188.595,
+          188.343,
+          189.71,
+          188.407
+        ],
+        "indexed_python": [
+          8.54,
+          7.826,
+          7.859,
+          7.902,
+          7.982,
+          7.755,
+          7.949,
+          7.823,
+          7.826
+        ],
+        "rust_cdylib": [
+          6.363,
+          5.632,
+          5.625,
+          5.732,
+          5.57,
+          5.761,
+          5.661,
+          5.568,
+          5.61
+        ]
+      }
+    },
+    {
+      "case": "sparse-near-cap",
+      "combinations": 20000,
+      "capability_checks_cap": 2400000,
+      "existing_capabilities": 120,
+      "path_mask_bits": 96,
+      "distinct_blocked_union_masks": 2,
+      "distinct_option_masks_per_menu": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "feasible": 1,
+      "median_full_analyze_ms": {
+        "original_python": 10.327,
+        "indexed_python": 3.769,
+        "rust_cdylib": 3.838
+      },
+      "samples_ms": {
+        "original_python": [
+          11.573,
+          10.327,
+          10.298,
+          10.275,
+          10.346,
+          10.23,
+          10.597,
+          10.294,
+          10.349
+        ],
+        "indexed_python": [
+          10.044,
+          3.723,
+          3.778,
+          3.76,
+          3.771,
+          3.71,
+          3.787,
+          3.769,
+          3.757
+        ],
+        "rust_cdylib": [
+          3.928,
+          3.794,
+          3.838,
+          3.744,
+          4.023,
+          3.781,
+          3.885,
+          3.76,
+          3.843
+        ]
+      }
+    },
+    {
+      "case": "diverse-near-cap",
+      "combinations": 20000,
+      "capability_checks_cap": 2400000,
+      "existing_capabilities": 120,
+      "path_mask_bits": 334,
+      "distinct_blocked_union_masks": 13851,
+      "distinct_option_masks_per_menu": [
+        19,
+        9,
+        9,
+        9
+      ],
+      "feasible": 17266,
+      "median_full_analyze_ms": {
+        "original_python": 236.888,
+        "indexed_python": 130.687,
+        "rust_cdylib": 8.127
+      },
+      "samples_ms": {
+        "original_python": [
+          233.544,
+          238.99,
+          234.469,
+          237.494,
+          235.654,
+          236.888,
+          237.267,
+          235.981,
+          239.618
+        ],
+        "indexed_python": [
+          130.198,
+          129.798,
+          132.87,
+          130.895,
+          130.562,
+          130.687,
+          132.76,
+          129.979,
+          132.265
+        ],
+        "rust_cdylib": [
+          8.155,
+          7.596,
+          14.312,
+          8.378,
+          7.889,
+          8.127,
+          8.304,
+          7.598,
+          8.001
+        ]
+      }
+    }
+  ],
+  "benchmark_independent_raw_oracle": true,
+  "samples_per_backend_per_workload": 9,
+  "memory": "NOT_MEASURED",
+  "linux_native": "NOT_TESTED",
+  "files_hash_verified_after": 39
+}
