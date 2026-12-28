@@ -93,3 +93,10 @@ python app.py
 請勿將真實個案、匯出檔案、憑證或公司資料加入 Git、公開討論或截圖。即使報告已遮蔽識別資料，分享前仍須核對內容。
 
 作者為 [Adrian Choy（@adrianckc）](https://github.com/adrianckc)。原創部分採用 [PolyForm Noncommercial 1.0.0](LICENSE)。在[條款](https://polyformproject.org/licenses/noncommercial/1.0.0)許可的範圍內，可作非商業使用、修改及分享。轉發時請附上條款或網址，並保留[指定署名](NOTICE)。商業用途請先與作者另議。[第三方內容](THIRD_PARTY_NOTICES.md)沿用各自的授權。
+
+
+### 可選 Rust optimizer
+
+原有 Python backend 保持預設。請參閱 [本機編譯、啟用、驗證及回復指南](docs/NATIVE_OPTIMIZER.md)及 [Changelog](CHANGELOG.md)。預設 Docker 不包含 Rust 編譯器或 native binary，亦不會自動下載。
+
+原有 PDF 預覽及手機截圖是 v1.0.0 歷史版本；HTML 測試樣本反映 v1.1.0。

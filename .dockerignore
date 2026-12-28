@@ -23,3 +23,5 @@
 !static/app.js
 !static/index.html
 !yaml_reader.py
+
+!indexed_optimizer.py

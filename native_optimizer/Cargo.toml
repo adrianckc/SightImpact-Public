@@ -1,0 +1,13 @@
+[package]
+name = "sightimpact-optimizer-prototype"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "PolyForm-Noncommercial-1.0.0"
+description = "Offline experimental telemetry optimizer comparison"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+overflow-checks = true

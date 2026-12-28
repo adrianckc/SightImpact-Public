@@ -87,3 +87,10 @@ python -m unittest -v
 The CLI examples use the environment with dependencies installed. See the [runbook](RUNBOOK.md) for all twelve SIEM presets, custom mappings, the API, masked reports, optional PDF setup, Ollama or another loopback model, and browser checks. Raw JSON and imported cases may contain sensitive values. Keep them outside Git. Reports use scoped aliases and omit user-entered text. Review times, counts and assumptions before sharing.
 
 The tests exercise synthetic exports, including QRadar, Sentinel and Splunk, through import and re-analysis. Confirm field semantics, export completeness and scope independently. This is a single-user local lab.
+
+
+### Optional Rust optimizer
+
+The original Python backend remains the default. See the [native optimizer guide](docs/NATIVE_OPTIMIZER.md) for local source build, explicit opt-in, verification and rollback. [Changelog](CHANGELOG.md).
+
+The checked-in PDF preview files and mobile screenshot are historical v1.0.0; the HTML fixtures reflect v1.1.0.

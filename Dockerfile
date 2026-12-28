@@ -12,14 +12,14 @@ RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirem
     && chmod -R a+rX /opt/pw-browsers
 
 LABEL org.opencontainers.image.title="SightImpact" \
-      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.version="1.1.0" \
       org.opencontainers.image.authors="Adrian Choy (@adrianckc)" \
       org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0" \
       org.opencontainers.image.source="https://github.com/adrianckc/SightImpact-Public"
 
 # Use the checked-in frontend. CI rebuilds it with the locked Node dependencies.
 COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md ./
-COPY adapters.py app.py brief.py engine.py extensions.py formats.py \
+COPY adapters.py app.py brief.py engine.py indexed_optimizer.py extensions.py formats.py \
      reporting.py stage_exchange.py report.css scope.py yaml_reader.py ./
 COPY examples/ examples/
 COPY static/ static/

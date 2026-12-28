@@ -1,6 +1,8 @@
 """Evaluate detection dependencies and search a finite telemetry menu in HK cents."""
 
 from itertools import product
+import os
+import sys
 from math import prod
 from typing import Annotated
 from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_validator
@@ -8,7 +10,7 @@ from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_vali
 from formats import Strict, replace_rows
 from scope import Key, Time, Scope, distinct
 
-NAME, PORT, RELEASE = "SightImpact", 8769, "1.0.0"
+NAME, PORT, RELEASE = "SightImpact", 8769, "1.1.0"
 IMPORTS = {
     "sources": {
         "fields": {
@@ -180,7 +182,7 @@ def evaluate(c, sources, levels):
     )
 
 
-def search(c, sources, baseline, proposed, existing, critical, required):
+def reference_search(c, sources, baseline, proposed, existing, critical, required):
     """One bit per dependency path. AND per source, then OR paths per capability."""
     menus = {}
     for k, s in sources.items():
@@ -235,6 +237,20 @@ def search(c, sources, baseline, proposed, existing, critical, required):
     if best is None:
         raise ValueError("Baseline must be feasible")
     return best[1], dict(combinations=size, feasible=feasible, required=required)
+
+
+def search(c, sources, baseline, proposed, existing, critical, required):
+    """Select the search implementation from an operator-only environment setting."""
+    mode = os.getenv("SIGHTIMPACT_OPTIMIZER", "python")
+    if mode == "python":
+        return reference_search(c, sources, baseline, proposed, existing, critical, required)
+    if mode != "rust":
+        raise ValueError("SIGHTIMPACT_OPTIMIZER must be python or rust")
+    from indexed_optimizer import configured_native, make_search
+
+    return make_search(sys.modules[__name__], configured_native().solve)(
+        c, sources, baseline, proposed, existing, critical, required
+    )
 
 
 def analyze(payload):
