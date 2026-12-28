@@ -1,0 +1,162 @@
+{
+  "source": "adrianckc/SightImpact-Public",
+  "commit": "31e5133e6cc409e3577c23a357f2678a09e32480",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha": "6376a1271b7b2336705e41d5b505ec2019307af8"
+    },
+    {
+      "path": "Dockerfile",
+      "sha": "1d636fabf6edc9decace73b29cd69da3d28b7a45"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "1a71cb64397535482ff19542d1093c0d4a6442d0"
+    },
+    {
+      "path": "NOTICE",
+      "sha": "83cd6d238e48a0eb589a125e9fadddb52c9d4c85"
+    },
+    {
+      "path": "README.md",
+      "sha": "ccc45348a5f4c241bd1395326402811b3b7b57d3"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha": "8d7b0d69e3dd91d494d92f760b986a4d33346626"
+    },
+    {
+      "path": "adapters.py",
+      "sha": "1d75f97e8094b98187a9d4c8816aa449b089843d"
+    },
+    {
+      "path": "app.py",
+      "sha": "01abe2ef09d7e23a57083578820e551e40ad2ae2"
+    },
+    {
+      "path": "brief.py",
+      "sha": "5614e45e5c75c7e5587c490c6b03151ac978164c"
+    },
+    {
+      "path": "compose.yaml",
+      "sha": "2592a6ce0ac2c9ac59dc998008087d54c52802e8"
+    },
+    {
+      "path": "engine.py",
+      "sha": "7bacb712eb5480c36e0c572f7cbf75310575c919"
+    },
+    {
+      "path": "examples/01 Retire endpoint logs.json",
+      "sha": "f8956620b657600b13042570057090fc7f75d8a4"
+    },
+    {
+      "path": "examples/02 Short retention.json",
+      "sha": "b272e45d9e83357a86bcedf3dc40afdd89ff4d84"
+    },
+    {
+      "path": "examples/03 Sampling tradeoff.json",
+      "sha": "2fe707b8beb7596a78811c79ff2f6f92dd584681"
+    },
+    {
+      "path": "examples/04 Missing field.json",
+      "sha": "1843d986066c24d52c9817d3d41032f7f4a9e7bb"
+    },
+    {
+      "path": "extensions.py",
+      "sha": "7a2cdc7d84b74ef77b8a5c2a4c15ee1a813844f9"
+    },
+    {
+      "path": "formats.py",
+      "sha": "e7cf7f5dd2e80741f68abe2f2195e7736e8c5df0"
+    },
+    {
+      "path": "report.css",
+      "sha": "582ea745fa25b63623c8c2a6796795e52b394b36"
+    },
+    {
+      "path": "reporting.py",
+      "sha": "c0f73f314c17e4ed675f42819eee41be243b645a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha": "36dee1cb43bc124b231acb2eae22cf2d7bb97a2a"
+    },
+    {
+      "path": "rules/identity.json",
+      "sha": "39e975b104c75a694faa43cb665e10997bfdcfcb"
+    },
+    {
+      "path": "rules/process.yml",
+      "sha": "0b4441b4fac077da12a215bf8cd2d25133ea06f0"
+    },
+    {
+      "path": "samples/SightImpact-en.html",
+      "sha": "98a9564a154a2bb00c47d804018b6c8774835582"
+    },
+    {
+      "path": "samples/SightImpact-zh-HK.html",
+      "sha": "52f105ecd618a7cd86f0d51600ae390436abc96b"
+    },
+    {
+      "path": "scope.py",
+      "sha": "5266b2e93ac8c77cfb06c4a9e6727d1ae72b0b3c"
+    },
+    {
+      "path": "smoke.py",
+      "sha": "6d943d0c5a9dbd81349f8da9990ecf5a9c0fb24c"
+    },
+    {
+      "path": "stage_exchange.py",
+      "sha": "33222547bbeb49612399309fc971d38d6c4b5cb1"
+    },
+    {
+      "path": "stage_smoke.py",
+      "sha": "594ffa8d24bc469d4e32b55d50f64467faf3f709"
+    },
+    {
+      "path": "static/app.css",
+      "sha": "87f8401000e4a26a4b425300814dbabcc19ab63c"
+    },
+    {
+      "path": "static/app.js",
+      "sha": "11dacdb3730bd9069146ee52bfdb7eff155198fa"
+    },
+    {
+      "path": "static/index.html",
+      "sha": "d90357186de53e416493b5f888840acfe12cc527"
+    },
+    {
+      "path": "test_coverage.py",
+      "sha": "449420794706e96194bad09b48311e7e9f1c8f9b"
+    },
+    {
+      "path": "test_deployment.py",
+      "sha": "110e856f09592b6c52cc614cc79ffbcb23d30a2d"
+    },
+    {
+      "path": "test_ingest.py",
+      "sha": "89e7d785af28189dabe83b833158531d5e38dda3"
+    },
+    {
+      "path": "test_runtime.py",
+      "sha": "97f746b8f26e139cd3086734278ba40636a9b400"
+    },
+    {
+      "path": "test_stage_exchange.py",
+      "sha": "6fc54721510c8cf503603980e2088abad5e250ab"
+    },
+    {
+      "path": "ui_checks.py",
+      "sha": "4c71c907901963893c738f6578dde932bca4dab5"
+    },
+    {
+      "path": "verify_deployment.py",
+      "sha": "a0088c7458bf1991eef08256b40d3063038d046d"
+    },
+    {
+      "path": "yaml_reader.py",
+      "sha": "e6db97e4a98f10d92878c151f3817ca3219455ee"
+    }
+  ]
+}
