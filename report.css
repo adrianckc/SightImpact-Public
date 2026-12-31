@@ -5,7 +5,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
 header b{font-size:22px;letter-spacing:-.5px}header span,footer{font-size:13px;color:#475c70}
 .label{color:#006963;font-weight:700;font-size:13px;letter-spacing:1.5px;margin:22px 0 5px}
 h1{font-size:32px;line-height:1.16;letter-spacing:-.7px;margin:0 0 17px;text-wrap:balance}h2{margin:20px 0 9px;font-size:19px;color:#114661;break-after:avoid}
-.lead{font-size:18px;text-wrap:pretty;margin:0 0 24px}
+.lead{overflow-wrap:anywhere;font-size:18px;text-wrap:pretty;margin:0 0 24px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#12344a;color:#fff;border-radius:6px;padding:18px 0;margin:20px 0 27px}
 .metrics div{padding:0 14px;font-size:14px;overflow-wrap:anywhere;border-left:1px solid #446172}
 .metrics div:first-child{border-left:0}
@@ -16,7 +16,7 @@ small{display:inline-block;margin-left:6px;color:#03554f;background:#d9f3ea;padd
 footer{margin-top:21px;border-top:1px solid #cfdae0;padding-top:10px;break-inside:avoid}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{padding:7px 8px;overflow-wrap:anywhere;border-bottom:1px solid #d1dde3}
 th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f1f6f8}
 @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{padding:0;margin:0;break-after:page}article:last-child{break-after:auto}}
-@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}.metrics{grid-template-columns:1fr 1fr;gap:14px 0}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
+@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
 
 @media screen{
   .table-wrap{overflow-x:auto}
@@ -34,8 +34,41 @@ th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even)
   th{font-size:13px;text-wrap:balance}
 }
 
-@media screen and (max-width:450px){
-  :lang(en) h2:has(+ .table-wrap table th:nth-child(5))::after{
-    content:"Scroll across to compare columns →";display:block;font-size:13px;font-weight:400;color:#006963;margin-top:4px
+.scroll-hint{display:none}
+@media screen{
+  .table-wrap[role]{container-type:scroll-state}
+  @container scroll-state(scrollable: inline){
+    .scroll-hint{display:block;position:sticky;left:0;font-size:13px;color:#006963;margin-bottom:4px}
   }
+  /* Older readers get one conditional instruction per report. */
+  @supports not (container-type:scroll-state){
+    html{--table-help:"If columns are cut off, scroll sideways inside the table."}
+    html:lang(zh-HK){--table-help:"如有欄位未能完全顯示，可在表格內左右捲動。"}
+    .table-wrap[role]{background:linear-gradient(white,white) right/12px 100% local no-repeat,linear-gradient(to left,#c8d6dd,transparent) right/12px 100% scroll no-repeat}
+    article:nth-child(1 of :has(.table-wrap[role])) :nth-child(1 of .table-wrap[role])::before{
+      content:var(--table-help);
+      display:block;position:sticky;left:0;font-size:13px;color:#006963;margin-bottom:4px
+    }
+  }
+}
+
+@media screen{
+  /* Give the whole value a new row before breaking up its digits. */
+  .metrics{display:flex;flex-wrap:wrap;row-gap:14px;container-type:inline-size}
+  .metrics div{flex:1 0 max-content;min-width:min(100%,max(25%,10em));max-width:100%}
+  .metrics b{white-space:nowrap;overflow-x:auto;font-variant-numeric:tabular-nums}
+  h1{overflow-wrap:anywhere}
+}
+@media screen and (max-width:680px){
+  .metrics div{min-width:min(100%,max(50%,10em))}
+}
+@media screen{
+  /* Condense the digits only when large text leaves less than 13 em for the whole row. */
+  @container (width < 13em){
+    .metrics div{padding-inline:10px}
+    .metrics b{font-family:"Arial Narrow","Roboto Condensed",Consolas,monospace}
+  }
+}
+@media screen and (max-width:360px){
+  h1:lang(en){letter-spacing:-.04em}
 }

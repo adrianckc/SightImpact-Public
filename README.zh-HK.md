@@ -4,6 +4,12 @@
 
 **指出提早刪除日誌可能令哪些警報無法觸發。**
 
+只保留 7 日，能否覆蓋關鍵系統？
+
+**[網上比較保留期](https://adrianchoy.xyz/sightimpact#try-case)** · [下載報告（ZIP）](https://adrianchoy.xyz/assets/SightImpact-zh-HK.zip)
+
+報告採用另一個模擬情境。解壓後用瀏覽器開啟繁中 HTML。
+
 **四平台離線模擬**　IBM QRadar · Microsoft Sentinel · Splunk · Elastic
 
 這是獨立開發的模擬項目。平台名稱代表匯出檔案的格式。所有示範都使用合成資料，毋須 SIEM 帳戶、真實日誌或本機模型。測試只核實已列出的情境，沒有連接正式環境、執行即時查詢或修改保安設定。

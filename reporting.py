@@ -72,11 +72,13 @@ def render(doc, options, priority=None, synthetic=False):
         pages.append(page(tr("EXECUTIVE SUMMARY", "管理層摘要"), body))
     if options.audience != "executive":
         body = "<aside>" + e(doc["limit"]) + "</aside>"
+        hint = tr("Scroll sideways ↔", "左右捲動 ↔")
         for title, columns, rows in doc["tables"]:
             body += (
                 "<h2>"
                 + e(title)
-                + f'</h2><div class="table-wrap" role="region" aria-label="{e(title)}" tabindex="0"><table><thead><tr>'
+                + f'</h2><div class="table-wrap" role="region" aria-label="{e(title)}" tabindex="0">'
+                + f'<span class="scroll-hint">{hint}</span><table><thead><tr>'
                 + "".join("<th>" + e(v) + "</th>" for v in columns)
                 + "</tr></thead><tbody>"
             )

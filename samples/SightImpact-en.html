@@ -5,7 +5,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
 header b{font-size:22px;letter-spacing:-.5px}header span,footer{font-size:13px;color:#475c70}
 .label{color:#006963;font-weight:700;font-size:13px;letter-spacing:1.5px;margin:22px 0 5px}
 h1{font-size:32px;line-height:1.16;letter-spacing:-.7px;margin:0 0 17px;text-wrap:balance}h2{margin:20px 0 9px;font-size:19px;color:#114661;break-after:avoid}
-.lead{font-size:18px;text-wrap:pretty;margin:0 0 24px}
+.lead{overflow-wrap:anywhere;font-size:18px;text-wrap:pretty;margin:0 0 24px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#12344a;color:#fff;border-radius:6px;padding:18px 0;margin:20px 0 27px}
 .metrics div{padding:0 14px;font-size:14px;overflow-wrap:anywhere;border-left:1px solid #446172}
 .metrics div:first-child{border-left:0}
@@ -16,7 +16,7 @@ small{display:inline-block;margin-left:6px;color:#03554f;background:#d9f3ea;padd
 footer{margin-top:21px;border-top:1px solid #cfdae0;padding-top:10px;break-inside:avoid}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{padding:7px 8px;overflow-wrap:anywhere;border-bottom:1px solid #d1dde3}
 th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f1f6f8}
 @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{padding:0;margin:0;break-after:page}article:last-child{break-after:auto}}
-@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}.metrics{grid-template-columns:1fr 1fr;gap:14px 0}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
+@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
 
 @media screen{
   .table-wrap{overflow-x:auto}
@@ -34,9 +34,42 @@ th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even)
   th{font-size:13px;text-wrap:balance}
 }
 
-@media screen and (max-width:450px){
-  :lang(en) h2:has(+ .table-wrap table th:nth-child(5))::after{
-    content:"Scroll across to compare columns →";display:block;font-size:13px;font-weight:400;color:#006963;margin-top:4px
+.scroll-hint{display:none}
+@media screen{
+  .table-wrap[role]{container-type:scroll-state}
+  @container scroll-state(scrollable: inline){
+    .scroll-hint{display:block;position:sticky;left:0;font-size:13px;color:#006963;margin-bottom:4px}
+  }
+  /* Older readers get one conditional instruction per report. */
+  @supports not (container-type:scroll-state){
+    html{--table-help:"If columns are cut off, scroll sideways inside the table."}
+    html:lang(zh-HK){--table-help:"如有欄位未能完全顯示，可在表格內左右捲動。"}
+    .table-wrap[role]{background:linear-gradient(white,white) right/12px 100% local no-repeat,linear-gradient(to left,#c8d6dd,transparent) right/12px 100% scroll no-repeat}
+    article:nth-child(1 of :has(.table-wrap[role])) :nth-child(1 of .table-wrap[role])::before{
+      content:var(--table-help);
+      display:block;position:sticky;left:0;font-size:13px;color:#006963;margin-bottom:4px
+    }
   }
 }
-</style></head><body><article><header><b>SightImpact</b><span>Synthetic exercise　/　HKT　/　v1.1.0</span></header><div class="label">EXECUTIVE SUMMARY</div><h1>Detection coverage and cost</h1><h2>Review coverage before proceeding</h2><p class="lead">The proposal keeps 6 of 11 baseline asset and technique pairs. It leaves 2 critical gaps. The cost comparison covers 72 combinations.</p><div class="metrics"><div><b>9,826.80</b>Baseline HKD</div><div><b>2,923.60</b>Proposed HKD</div><div><b>3,293.62</b>Alternative HKD</div><div><b>5</b>Lost pairs</div></div><h2>Review priorities</h2><ol><li>Validate every affected critical asset and its remaining detection path.</li><li>Replay representative events against the proposed fields, retention and sampling.</li><li>Confirm currency, contracted rates and available service tiers before budgeting.</li></ol><aside>Dependency coverage does not measure detection accuracy. The minimum is restricted to supplied options, a 30-day model and the specified preservation constraints.</aside><footer>For human review only. Verify source exports and assumptions before acting.</footer></article><article><header><b>SightImpact</b><span>Synthetic exercise　/　HKT　/　v1.1.0</span></header><div class="label">TECHNICAL REVIEW</div><h1>Detection coverage and cost</h1><aside>Dependency coverage does not measure detection accuracy. The minimum is restricted to supplied options, a 30-day model and the specified preservation constraints.</aside><h2>Monthly plan comparison in HKD</h2><div class="table-wrap" role="region" aria-label="Monthly plan comparison in HKD" tabindex="0"><table><thead><tr><th>Plan</th><th>Monthly</th><th>Saved</th><th>Covered</th><th>Lost</th><th>Critical loss</th></tr></thead><tbody><tr><td>Current</td><td>9,826.80</td><td>0.00</td><td>11</td><td>0</td><td>0</td></tr><tr><td>Proposed</td><td>2,923.60</td><td>6,903.20</td><td>6</td><td>5</td><td>2</td></tr><tr><td>Alternative</td><td>3,293.62</td><td>6,533.18</td><td>10</td><td>1</td><td>0</td></tr></tbody></table></div><h2>Capability paths by asset</h2><div class="table-wrap" role="region" aria-label="Capability paths by asset" tabindex="0"><table><thead><tr><th>Asset</th><th>Critical</th><th>Technique</th><th>Current rules</th><th>Proposed</th><th>Alternative</th></tr></thead><tbody><tr><td>A3</td><td>No</td><td>T1059</td><td>1</td><td>0</td><td>0</td></tr><tr><td>A3</td><td>No</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A3</td><td>No</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><footer>For human review only. Verify source exports and assumptions before acting.</footer></article></body></html>
+
+@media screen{
+  /* Give the whole value a new row before breaking up its digits. */
+  .metrics{display:flex;flex-wrap:wrap;row-gap:14px;container-type:inline-size}
+  .metrics div{flex:1 0 max-content;min-width:min(100%,max(25%,10em));max-width:100%}
+  .metrics b{white-space:nowrap;overflow-x:auto;font-variant-numeric:tabular-nums}
+  h1{overflow-wrap:anywhere}
+}
+@media screen and (max-width:680px){
+  .metrics div{min-width:min(100%,max(50%,10em))}
+}
+@media screen{
+  /* Condense the digits only when large text leaves less than 13 em for the whole row. */
+  @container (width < 13em){
+    .metrics div{padding-inline:10px}
+    .metrics b{font-family:"Arial Narrow","Roboto Condensed",Consolas,monospace}
+  }
+}
+@media screen and (max-width:360px){
+  h1:lang(en){letter-spacing:-.04em}
+}
+</style></head><body><article><header><b>SightImpact</b><span>Synthetic exercise　/　HKT　/　v1.1.0</span></header><div class="label">EXECUTIVE SUMMARY</div><h1>Detection coverage and cost</h1><h2>Review coverage before proceeding</h2><p class="lead">The proposal keeps 6 of 11 baseline asset and technique pairs. It leaves 2 critical gaps. The cost comparison covers 72 combinations.</p><div class="metrics"><div><b>9,826.80</b>Baseline HKD</div><div><b>2,923.60</b>Proposed HKD</div><div><b>3,293.62</b>Alternative HKD</div><div><b>5</b>Lost pairs</div></div><h2>Review priorities</h2><ol><li>Validate every affected critical asset and its remaining detection path.</li><li>Replay representative events against the proposed fields, retention and sampling.</li><li>Confirm currency, contracted rates and available service tiers before budgeting.</li></ol><aside>Dependency coverage does not measure detection accuracy. The minimum is restricted to supplied options, a 30-day model and the specified preservation constraints.</aside><footer>For human review only. Verify source exports and assumptions before acting.</footer></article><article><header><b>SightImpact</b><span>Synthetic exercise　/　HKT　/　v1.1.0</span></header><div class="label">TECHNICAL REVIEW</div><h1>Detection coverage and cost</h1><aside>Dependency coverage does not measure detection accuracy. The minimum is restricted to supplied options, a 30-day model and the specified preservation constraints.</aside><h2>Monthly plan comparison in HKD</h2><div class="table-wrap" role="region" aria-label="Monthly plan comparison in HKD" tabindex="0"><span class="scroll-hint">Scroll sideways ↔</span><table><thead><tr><th>Plan</th><th>Monthly</th><th>Saved</th><th>Covered</th><th>Lost</th><th>Critical loss</th></tr></thead><tbody><tr><td>Current</td><td>9,826.80</td><td>0.00</td><td>11</td><td>0</td><td>0</td></tr><tr><td>Proposed</td><td>2,923.60</td><td>6,903.20</td><td>6</td><td>5</td><td>2</td></tr><tr><td>Alternative</td><td>3,293.62</td><td>6,533.18</td><td>10</td><td>1</td><td>0</td></tr></tbody></table></div><h2>Capability paths by asset</h2><div class="table-wrap" role="region" aria-label="Capability paths by asset" tabindex="0"><span class="scroll-hint">Scroll sideways ↔</span><table><thead><tr><th>Asset</th><th>Critical</th><th>Technique</th><th>Current rules</th><th>Proposed</th><th>Alternative</th></tr></thead><tbody><tr><td>A3</td><td>No</td><td>T1059</td><td>1</td><td>0</td><td>0</td></tr><tr><td>A3</td><td>No</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A3</td><td>No</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>Yes</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>No</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><footer>For human review only. Verify source exports and assumptions before acting.</footer></article></body></html>

@@ -5,6 +5,12 @@
 **SightImpact shows which alerts could be missed if logs are deleted sooner.**<br>
 指出提早刪除日誌可能令哪些警報無法觸發。
 
+Would seven days of logs cover every critical system?
+
+**[Try online](https://adrianchoy.xyz/sightimpact#try-case)** · [Sample report (ZIP)](https://adrianchoy.xyz/assets/SightImpact-zh-HK.zip)
+
+The ZIP contains a separate scenario in Traditional Chinese. Unzip it and open the HTML in a browser.
+
 **Offline simulation · 離線模擬**　IBM QRadar · Microsoft Sentinel · Splunk · Elastic<br>
 Synthetic exports only. No live SIEM connection or model is required.
 

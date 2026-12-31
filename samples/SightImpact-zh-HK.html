@@ -5,7 +5,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
 header b{font-size:22px;letter-spacing:-.5px}header span,footer{font-size:13px;color:#475c70}
 .label{color:#006963;font-weight:700;font-size:13px;letter-spacing:1.5px;margin:22px 0 5px}
 h1{font-size:32px;line-height:1.16;letter-spacing:-.7px;margin:0 0 17px;text-wrap:balance}h2{margin:20px 0 9px;font-size:19px;color:#114661;break-after:avoid}
-.lead{font-size:18px;text-wrap:pretty;margin:0 0 24px}
+.lead{overflow-wrap:anywhere;font-size:18px;text-wrap:pretty;margin:0 0 24px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#12344a;color:#fff;border-radius:6px;padding:18px 0;margin:20px 0 27px}
 .metrics div{padding:0 14px;font-size:14px;overflow-wrap:anywhere;border-left:1px solid #446172}
 .metrics div:first-child{border-left:0}
@@ -16,7 +16,7 @@ small{display:inline-block;margin-left:6px;color:#03554f;background:#d9f3ea;padd
 footer{margin-top:21px;border-top:1px solid #cfdae0;padding-top:10px;break-inside:avoid}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{padding:7px 8px;overflow-wrap:anywhere;border-bottom:1px solid #d1dde3}
 th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f1f6f8}
 @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{padding:0;margin:0;break-after:page}article:last-child{break-after:auto}}
-@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}.metrics{grid-template-columns:1fr 1fr;gap:14px 0}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
+@media screen and (max-width:680px){article{padding:20px 12px;overflow:auto}h1{font-size:26px}header{flex-wrap:wrap}th,td{padding:9px 5px;font-size:14px}}
 
 @media screen{
   .table-wrap{overflow-x:auto}
@@ -34,9 +34,42 @@ th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even)
   th{font-size:13px;text-wrap:balance}
 }
 
-@media screen and (max-width:450px){
-  :lang(en) h2:has(+ .table-wrap table th:nth-child(5))::after{
-    content:"Scroll across to compare columns →";display:block;font-size:13px;font-weight:400;color:#006963;margin-top:4px
+.scroll-hint{display:none}
+@media screen{
+  .table-wrap[role]{container-type:scroll-state}
+  @container scroll-state(scrollable: inline){
+    .scroll-hint{display:block;position:sticky;left:0;font-size:13px;color:#006963;margin-bottom:4px}
+  }
+  /* Older readers get one conditional instruction per report. */
+  @supports not (container-type:scroll-state){
+    html{--table-help:"If columns are cut off, scroll sideways inside the table."}
+    html:lang(zh-HK){--table-help:"如有欄位未能完全顯示，可在表格內左右捲動。"}
+    .table-wrap[role]{background:linear-gradient(white,white) right/12px 100% local no-repeat,linear-gradient(to left,#c8d6dd,transparent) right/12px 100% scroll no-repeat}
+    article:nth-child(1 of :has(.table-wrap[role])) :nth-child(1 of .table-wrap[role])::before{
+      content:var(--table-help);
+      display:block;position:sticky;left:0;font-size:13px;color:#006963;margin-bottom:4px
+    }
   }
 }
-</style></head><body><article><header><b>SightImpact</b><span>合成演練　/　HKT　/　v1.1.0</span></header><div class="label">管理層摘要</div><h1>偵測覆蓋與成本</h1><h2>請先覆核偵測缺口</h2><p class="lead">建議方案保留原有 11 組資產與技術配對中的 6 組，造成 2 個關鍵缺口。系統比較了 72 個組合以找出每月成本最低的可行方案。</p><div class="metrics"><div><b>9,826.80</b>原有港元</div><div><b>2,923.60</b>建議港元</div><div><b>3,293.62</b>替代港元</div><div><b>5</b>失去配對</div></div><h2>優先覆核事項</h2><ol><li>核實受影響的關鍵資產及其剩餘偵測路徑。</li><li>用代表性事件重播新欄位、保留期及抽樣設定。</li><li>制訂預算前先核實幣別、合約價格及可用服務級別。</li></ol><aside>依賴關係無法量度偵測準確度。最低成本只適用於所提供選項、30 天模型及指定保留要求。</aside><footer>只供人工覆核。採取行動前，請先核對原始匯出資料及假設。</footer></article><article><header><b>SightImpact</b><span>合成演練　/　HKT　/　v1.1.0</span></header><div class="label">技術覆核</div><h1>偵測覆蓋與成本</h1><aside>依賴關係無法量度偵測準確度。最低成本只適用於所提供選項、30 天模型及指定保留要求。</aside><h2>每月方案比較（港元）</h2><div class="table-wrap" role="region" aria-label="每月方案比較（港元）" tabindex="0"><table><thead><tr><th>方案</th><th>每月</th><th>節省</th><th>覆蓋</th><th>失去</th><th>關鍵損失</th></tr></thead><tbody><tr><td>原有</td><td>9,826.80</td><td>0.00</td><td>11</td><td>0</td><td>0</td></tr><tr><td>建議</td><td>2,923.60</td><td>6,903.20</td><td>6</td><td>5</td><td>2</td></tr><tr><td>替代</td><td>3,293.62</td><td>6,533.18</td><td>10</td><td>1</td><td>0</td></tr></tbody></table></div><h2>各項資產的偵測路徑</h2><div class="table-wrap" role="region" aria-label="各項資產的偵測路徑" tabindex="0"><table><thead><tr><th>資產</th><th>關鍵</th><th>技術</th><th>原有規則數</th><th>建議</th><th>替代</th></tr></thead><tbody><tr><td>A3</td><td>否</td><td>T1059</td><td>1</td><td>0</td><td>0</td></tr><tr><td>A3</td><td>否</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A3</td><td>否</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><footer>只供人工覆核。採取行動前，請先核對原始匯出資料及假設。</footer></article></body></html>
+
+@media screen{
+  /* Give the whole value a new row before breaking up its digits. */
+  .metrics{display:flex;flex-wrap:wrap;row-gap:14px;container-type:inline-size}
+  .metrics div{flex:1 0 max-content;min-width:min(100%,max(25%,10em));max-width:100%}
+  .metrics b{white-space:nowrap;overflow-x:auto;font-variant-numeric:tabular-nums}
+  h1{overflow-wrap:anywhere}
+}
+@media screen and (max-width:680px){
+  .metrics div{min-width:min(100%,max(50%,10em))}
+}
+@media screen{
+  /* Condense the digits only when large text leaves less than 13 em for the whole row. */
+  @container (width < 13em){
+    .metrics div{padding-inline:10px}
+    .metrics b{font-family:"Arial Narrow","Roboto Condensed",Consolas,monospace}
+  }
+}
+@media screen and (max-width:360px){
+  h1:lang(en){letter-spacing:-.04em}
+}
+</style></head><body><article><header><b>SightImpact</b><span>合成演練　/　HKT　/　v1.1.0</span></header><div class="label">管理層摘要</div><h1>偵測覆蓋與成本</h1><h2>請先覆核偵測缺口</h2><p class="lead">建議方案保留原有 11 組資產與技術配對中的 6 組，造成 2 個關鍵缺口。系統比較了 72 個組合以找出每月成本最低的可行方案。</p><div class="metrics"><div><b>9,826.80</b>原有港元</div><div><b>2,923.60</b>建議港元</div><div><b>3,293.62</b>替代港元</div><div><b>5</b>失去配對</div></div><h2>優先覆核事項</h2><ol><li>核實受影響的關鍵資產及其剩餘偵測路徑。</li><li>用代表性事件重播新欄位、保留期及抽樣設定。</li><li>制訂預算前先核實幣別、合約價格及可用服務級別。</li></ol><aside>依賴關係無法量度偵測準確度。最低成本只適用於所提供選項、30 天模型及指定保留要求。</aside><footer>只供人工覆核。採取行動前，請先核對原始匯出資料及假設。</footer></article><article><header><b>SightImpact</b><span>合成演練　/　HKT　/　v1.1.0</span></header><div class="label">技術覆核</div><h1>偵測覆蓋與成本</h1><aside>依賴關係無法量度偵測準確度。最低成本只適用於所提供選項、30 天模型及指定保留要求。</aside><h2>每月方案比較（港元）</h2><div class="table-wrap" role="region" aria-label="每月方案比較（港元）" tabindex="0"><span class="scroll-hint">左右捲動 ↔</span><table><thead><tr><th>方案</th><th>每月</th><th>節省</th><th>覆蓋</th><th>失去</th><th>關鍵損失</th></tr></thead><tbody><tr><td>原有</td><td>9,826.80</td><td>0.00</td><td>11</td><td>0</td><td>0</td></tr><tr><td>建議</td><td>2,923.60</td><td>6,903.20</td><td>6</td><td>5</td><td>2</td></tr><tr><td>替代</td><td>3,293.62</td><td>6,533.18</td><td>10</td><td>1</td><td>0</td></tr></tbody></table></div><h2>各項資產的偵測路徑</h2><div class="table-wrap" role="region" aria-label="各項資產的偵測路徑" tabindex="0"><span class="scroll-hint">左右捲動 ↔</span><table><thead><tr><th>資產</th><th>關鍵</th><th>技術</th><th>原有規則數</th><th>建議</th><th>替代</th></tr></thead><tbody><tr><td>A3</td><td>否</td><td>T1059</td><td>1</td><td>0</td><td>0</td></tr><tr><td>A3</td><td>否</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A3</td><td>否</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A1</td><td>是</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1021</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1059</td><td>1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1071.001</td><td>2</td><td>1</td><td>1</td></tr><tr><td>A2</td><td>否</td><td>T1078</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><footer>只供人工覆核。採取行動前，請先核對原始匯出資料及假設。</footer></article></body></html>
