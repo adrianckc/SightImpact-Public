@@ -72,3 +72,25 @@ th{background:#153952;color:white}tr{break-inside:avoid}tbody tr:nth-child(even)
 @media screen and (max-width:360px){
   h1:lang(en){letter-spacing:-.04em}
 }
+
+/* Reflow a whole plan together before scrolling could hide a price behind its name. */
+@media screen{
+  .table-wrap.plan-comparison{container:plans / inline-size}
+  @container plans (width < 40em){
+    .plan-comparison .scroll-hint{display:none}
+    .plan-comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .plan-comparison :is(table,tbody,tr){display:block}
+    .plan-comparison tr+tr{margin-top:16px}
+    .plan-comparison table tbody tr td:first-child{
+      position:static;display:block;background:#153952;color:white;font-weight:700;
+      padding:7px 10px;box-shadow:none;white-space:normal
+    }
+    .plan-comparison td[data-label]{
+      display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+      gap:2px 10px;padding:7px 10px;background:white;white-space:normal;
+      overflow-wrap:anywhere;text-align:left;font-weight:600
+    }
+    .plan-comparison td::before{content:attr(data-label);color:#3a5067;font-weight:400}
+    .plan-comparison td:not([data-label])::before{content:none}
+  }
+}

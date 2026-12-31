@@ -74,16 +74,25 @@ def render(doc, options, priority=None, synthetic=False):
         body = "<aside>" + e(doc["limit"]) + "</aside>"
         hint = tr("Scroll sideways ↔", "左右捲動 ↔")
         for title, columns, rows in doc["tables"]:
+            plans = title in ("Monthly plan comparison in HKD", "每月方案比較（港元）")
+            if plans:
+                context = tr("Standalone sample", "獨立樣本") if synthetic else tr("Masked review", "已遮蔽覆核")
+                title += f" · {context} · {options.zone}"
+            plan_class = " plan-comparison" if plans and rows else ""
             body += (
                 "<h2>"
                 + e(title)
-                + f'</h2><div class="table-wrap" role="region" aria-label="{e(title)}" tabindex="0">'
+                + f'</h2><div class="table-wrap{plan_class}" role="region" aria-label="{e(title)}" tabindex="0">'
                 + f'<span class="scroll-hint">{hint}</span><table><thead><tr>'
                 + "".join("<th>" + e(v) + "</th>" for v in columns)
                 + "</tr></thead><tbody>"
             )
             for row in rows:
-                body += "<tr>" + "".join("<td>" + e(x) + "</td>" for x in row) + "</tr>"
+                cells = []
+                for i, value in enumerate(row):
+                    label = f' data-label="{e(columns[i])}"' if plan_class and i else ""
+                    cells.append(f"<td{label}>{e(value)}</td>")
+                body += "<tr>" + "".join(cells) + "</tr>"
             if not rows:
                 body += f'<tr><td colspan="{len(columns)}">' + tr("No items", "沒有項目") + "</td></tr>"
             body += "</tbody></table></div>"
