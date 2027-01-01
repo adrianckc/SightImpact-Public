@@ -16,6 +16,7 @@
 !report.css
 !reporting.py
 !requirements-pdf.txt
+!requirements-pdf.lock.txt
 !requirements.txt
 !scope.py
 !stage_exchange.py
