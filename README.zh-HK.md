@@ -1,4 +1,4 @@
-# SightImpact · 日誌保留試算
+# SightImpact · 日誌保留試算 · v1.1.0
 
 [English overview](README.md) · [English technical guide](docs/TECHNICAL.md) · [八個工具的示範及截圖](https://github.com/adrianckc/SOC-Investigation-Portfolio/blob/main/README.zh-HK.md)
 
@@ -8,7 +8,7 @@
 
 **[網上比較保留期](https://adrianchoy.xyz/sightimpact#try-case)** · [下載報告（ZIP）](https://adrianchoy.xyz/assets/SightImpact-zh-HK.zip)
 
-報告採用另一個模擬情境。解壓後用瀏覽器開啟繁中 HTML。
+報告採用另一個模擬情境（v1.1.0，香港時間）。解壓後用瀏覽器開啟繁中 HTML。
 
 **四平台離線模擬**　IBM QRadar · Microsoft Sentinel · Splunk · Elastic
 
@@ -105,4 +105,4 @@ python app.py
 
 原有 Python backend 保持預設。請參閱 [本機編譯、啟用、驗證及回復指南](docs/NATIVE_OPTIMIZER.md)及 [Changelog](CHANGELOG.md)。預設 Docker 不包含 Rust 編譯器或 native binary，亦不會自動下載。
 
-原有 PDF 預覽及手機截圖是 v1.0.0 歷史版本；HTML 測試樣本反映 v1.1.0。
+[繁中 PDF](samples/SightImpact-zh-HK.pdf) 及 [繁中 HTML](samples/SightImpact-zh-HK.html) 均為 v1.1.0。[手機截圖](samples/mobile.png) 保留 v1.0.0 畫面。

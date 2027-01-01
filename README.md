@@ -1,4 +1,4 @@
-# SightImpact · v1.0
+# SightImpact · v1.1.0
 
 [繁體中文](README.zh-HK.md) · [Technical guide](docs/TECHNICAL.md) · [All eight tools](https://github.com/adrianckc/SOC-Investigation-Portfolio) · [License](LICENSE)
 
@@ -9,7 +9,7 @@ Would seven days of logs cover every critical system?
 
 **[Try online](https://adrianchoy.xyz/sightimpact#try-case)** · [Sample report (ZIP)](https://adrianchoy.xyz/assets/SightImpact-zh-HK.zip)
 
-The ZIP contains a separate scenario in Traditional Chinese. Unzip it and open the HTML in a browser.
+The ZIP contains a separate v1.1.0 scenario in Traditional Chinese. Unzip it and open the HTML in a browser.
 
 **Offline simulation · 離線模擬**　IBM QRadar · Microsoft Sentinel · Splunk · Elastic<br>
 Synthetic exports only. No live SIEM connection or model is required.
@@ -45,7 +45,9 @@ Open **SOC workflow · Export this stage**. Check the parent investigation ID, t
 
 `POST /workflow/stage` accepts the original case as the JSON string `document` with `tenant`, `subject`, `investigation_id` and `confirmed: true`. The `soc-study/v1` packet preserves the native case ID. Verify the scope and origin independently. This unmasked file contains a checksum without a signature.
 
-[English PDF](samples/SightImpact-en.pdf) · [繁體中文 PDF](samples/SightImpact-zh-HK.pdf) · [English HTML](samples/SightImpact-en.html) · [繁體中文 HTML](samples/SightImpact-zh-HK.html) · [Mobile](samples/mobile.png)
+**Sample reports · v1.1.0 · HKT**
+
+[English PDF](samples/SightImpact-en.pdf) · [繁體中文 PDF](samples/SightImpact-zh-HK.pdf) · [English HTML](samples/SightImpact-en.html) · [繁體中文 HTML](samples/SightImpact-zh-HK.html) · [Mobile screenshot · v1.0.0](samples/mobile.png)
 
 ![Interactive exercise](preview.png)
 
@@ -101,4 +103,4 @@ The tests exercise synthetic exports, including QRadar, Sentinel and Splunk, thr
 
 The original Python backend remains the default. See the [native optimizer guide](docs/NATIVE_OPTIMIZER.md) for local source build, explicit opt-in, verification and rollback. [Changelog](CHANGELOG.md).
 
-The checked-in PDF preview files and mobile screenshot are historical v1.0.0; the HTML fixtures reflect v1.1.0.
+The PDF and HTML reports use v1.1.0. The mobile screenshot shows the earlier v1.0.0 interface.

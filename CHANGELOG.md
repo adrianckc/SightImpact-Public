@@ -9,4 +9,4 @@
 
 ## 1.0.0
 
-Initial public offline lab release. PDF previews and mobile screenshot are historical v1.0.0; HTML samples are updated to v1.1.0 and still checked byte-for-byte by regression tests.
+Initial public offline lab release. The mobile screenshot shows v1.0.0. The current PDF and HTML samples use v1.1.0.
