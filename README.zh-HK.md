@@ -1,4 +1,4 @@
-# SightImpact · 日誌保留試算 · v1.1.0
+# SightImpact · 日誌保留試算 · v1.1.1
 
 [English overview](README.md) · [English technical guide](docs/TECHNICAL.md) · [八個工具的示範及截圖](https://github.com/adrianckc/SOC-Investigation-Portfolio/blob/main/README.zh-HK.md)
 

@@ -10,7 +10,7 @@ from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_vali
 from formats import Strict, replace_rows
 from scope import Key, Time, Scope, distinct
 
-NAME, PORT, RELEASE = "SightImpact", 8769, "1.1.0"
+NAME, PORT, RELEASE = "SightImpact", 8769, "1.1.1"
 IMPORTS = {
     "sources": {
         "fields": {

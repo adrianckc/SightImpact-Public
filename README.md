@@ -1,4 +1,4 @@
-# SightImpact · v1.1.0
+# SightImpact · v1.1.1
 
 [繁體中文](README.zh-HK.md) · [Technical guide](docs/TECHNICAL.md) · [All eight tools](https://github.com/adrianckc/SOC-Investigation-Portfolio) · [License](LICENSE)
 

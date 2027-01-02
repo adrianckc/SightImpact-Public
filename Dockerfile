@@ -12,7 +12,7 @@ RUN python -m pip install --no-cache-dir --disable-pip-version-check --require-h
     && chmod -R a+rX /opt/pw-browsers
 
 LABEL org.opencontainers.image.title="SightImpact" \
-      org.opencontainers.image.version="1.1.0" \
+      org.opencontainers.image.version="1.1.1" \
       org.opencontainers.image.authors="Adrian Choy (@adrianckc)" \
       org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0" \
       org.opencontainers.image.source="https://github.com/adrianckc/SightImpact-Public"
